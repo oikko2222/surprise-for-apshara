@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Will you be mine? 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin:0; padding:0;
+      font-family:"Poppins", sans-serif;
+      display:flex; justify-content:center; align-items:center;
+      height:100vh;
+      background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+      overflow:hidden;
+    }
+    .card {
+      background:#fff; padding:25px; border-radius:20px;
+      box-shadow:0 6px 25px rgba(0,0,0,.2);
+      text-align:center; max-width:500px;
+    }
+    h1 { color:#ff3366; }
+    button {
+      margin:10px; padding:12px 25px; border:none;
+      border-radius:12px; font-size:18px; font-weight:600;
+      cursor:pointer;
+    }
+    #yesBtn { background:#ff3366; color:#fff; }
+    #noBtn { background:#333; color:#fff; position:relative; }
+    #musicBtn {
+      margin-top:15px; background:#0077ff; color:#fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <h1 id="title">Will you be with me forever, APSHARA? 🥺💖</h1>
+    <p id="subtitle">Just say <b>Yes</b> and I promise endless care, ice cream dates & sweet good mornings! 😌</p>
+    <div>
+      <button id="yesBtn">Yes ✅</button>
+      <button id="noBtn">No ❌</button>
+    </div>
+    <button id="musicBtn">⏸ Pause Music</button>
+  </div>
+
+ <audio id="bgMusic" autoplay loop>
+  <source src="sahiba.mp3" type="audio/mpeg">
+</audio>
+
+
+
+  <script>
+    const yesBtn=document.getElementById("yesBtn");
+    const noBtn=document.getElementById("noBtn");
+    const subtitle=document.getElementById("subtitle");
+    const musicBtn=document.getElementById("musicBtn");
+    const bgMusic=document.getElementById("bgMusic");
+
+    let dodgeCount=0, absolute=false;
+
+    yesBtn.addEventListener("click",()=>{
+      // Redirect to second page
+      window.location.href = "congrats.html";
+    });
+
+    noBtn.addEventListener("mouseover",()=>{
+      if(!absolute){ noBtn.style.position="absolute"; absolute=true; }
+      const x=Math.random()*300, y=Math.random()*150;
+      noBtn.style.left=x+"px"; noBtn.style.top=y+"px";
+      dodgeCount++;
+      if(dodgeCount>4){ subtitle.innerHTML="No use APSHARA 😜, just say Yes!"; }
+    });
+
+    // Music toggle
+    musicBtn.addEventListener("click",()=>{
+      if(bgMusic.paused){
+        bgMusic.play();
+        musicBtn.textContent="⏸ Pause Music";
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent="▶ Play Music";
+      }
+    });
+  </script>
+</body>
+</html>
+
+
